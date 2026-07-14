@@ -1,0 +1,72 @@
+@model EventHub.MVC.Models.ViewModels.EventViewModel
+
+@{
+    ViewData["Title"] = "Create Event";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="text-light fw-bold m-0">Create New Event</h2>
+                <a asp-action="Index" class="btn btn-outline-secondary rounded-pill">Back to Events</a>
+            </div>
+
+            <div class="card bg-dark border-secondary shadow-lg">
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-4">
+                            <label asp-for="Title" class="form-label text-light fw-semibold">Event Title <span class="text-danger">*</span></label>
+                            <input asp-for="Title" class="form-control bg-dark text-light border-secondary focus-ring-emerald" placeholder="E.g. Annual Tech Summit 2026" autofocus />
+                            <span asp-validation-for="Title" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-4 mb-md-0">
+                                <label asp-for="Date" class="form-label text-light fw-semibold">Date & Time <span class="text-danger">*</span></label>
+                                <input asp-for="Date" type="datetime-local" class="form-control bg-dark text-light border-secondary focus-ring-emerald" />
+                                <span asp-validation-for="Date" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Category" class="form-label text-light fw-semibold">Category <span class="text-danger">*</span></label>
+                                <select asp-for="Category" class="form-select bg-dark text-light border-secondary focus-ring-emerald">
+                                    <option value="technology">Technology</option>
+                                    <option value="business">Business</option>
+                                    <option value="design">Design</option>
+                                    <option value="marketing">Marketing</option>
+                                    <option value="general">General</option>
+                                </select>
+                                <span asp-validation-for="Category" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Location" class="form-label text-light fw-semibold">Location <span class="text-danger">*</span></label>
+                            <input asp-for="Location" class="form-control bg-dark text-light border-secondary focus-ring-emerald" placeholder="Venue Name, City, or Online Link" />
+                            <span asp-validation-for="Location" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-5">
+                            <label asp-for="Description" class="form-label text-light fw-semibold">Description <span class="text-danger">*</span></label>
+                            <textarea asp-for="Description" class="form-control bg-dark text-light border-secondary focus-ring-emerald" rows="6" placeholder="Provide details about your event..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-flex gap-3 justify-content-end">
+                            <a asp-action="Index" class="btn btn-outline-light rounded-pill px-4">Cancel</a>
+                            <button type="submit" class="btn btn-emerald rounded-pill px-5 shadow-sm">
+                                <i class="fa-solid fa-check me-2"></i> Create Event
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

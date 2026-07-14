@@ -1,0 +1,85 @@
+@model EventHub.MVC.Models.ViewModels.ContactViewModel
+
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-5">
+                <h1 class="display-5 text-light fw-bold mb-3">Get in Touch</h1>
+                <p class="lead text-secondary">
+                    Have questions about EventHub? We're here to help. Send us a message and we'll respond as soon as possible.
+                </p>
+            </div>
+
+            <div class="card bg-dark border-secondary shadow-lg">
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="Index" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-4 mb-md-0">
+                                <label asp-for="Name" class="form-label text-light fw-semibold">Your Name <span class="text-danger">*</span></label>
+                                <input asp-for="Name" class="form-control bg-dark text-light border-secondary focus-ring-emerald" placeholder="John Doe" autofocus />
+                                <span asp-validation-for="Name" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label text-light fw-semibold">Email Address <span class="text-danger">*</span></label>
+                                <input asp-for="Email" type="email" class="form-control bg-dark text-light border-secondary focus-ring-emerald" placeholder="name@example.com" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Subject" class="form-label text-light fw-semibold">Subject <span class="text-danger">*</span></label>
+                            <input asp-for="Subject" class="form-control bg-dark text-light border-secondary focus-ring-emerald" placeholder="How can we help you?" />
+                            <span asp-validation-for="Subject" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-5">
+                            <label asp-for="Message" class="form-label text-light fw-semibold">Message <span class="text-danger">*</span></label>
+                            <textarea asp-for="Message" class="form-control bg-dark text-light border-secondary focus-ring-emerald" rows="6" placeholder="Your message here..."></textarea>
+                            <span asp-validation-for="Message" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-emerald btn-lg rounded-pill shadow-sm">
+                                <i class="fa-solid fa-paper-plane me-2"></i> Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="row mt-5 text-center g-4">
+                <div class="col-md-4">
+                    <div class="text-emerald mb-2">
+                        <i class="fa-solid fa-envelope fa-2x"></i>
+                    </div>
+                    <h5 class="text-light">Email Us</h5>
+                    <p class="text-secondary small">support@eventhub.com</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-emerald mb-2">
+                        <i class="fa-solid fa-phone fa-2x"></i>
+                    </div>
+                    <h5 class="text-light">Call Us</h5>
+                    <p class="text-secondary small">+1 (555) 123-4567</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-emerald mb-2">
+                        <i class="fa-solid fa-location-dot fa-2x"></i>
+                    </div>
+                    <h5 class="text-light">Visit Us</h5>
+                    <p class="text-secondary small">123 Tech Lane, San Francisco, CA</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

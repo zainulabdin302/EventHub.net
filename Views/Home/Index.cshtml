@@ -1,0 +1,77 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="hero-section py-5 mb-5 bg-gradient-dark">
+    <div class="container py-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 text-center text-lg-start">
+                <h1 class="display-4 fw-bold mb-4">Discover & Host <span class="text-emerald">Amazing Events</span></h1>
+                <p class="lead mb-5 text-secondary">
+                    Your one-stop platform for tech conferences, workshops, and networking events. Build your community today.
+                </p>
+                <div class="d-flex justify-content-center justify-content-lg-start gap-3">
+                    <a asp-controller="Events" asp-action="Index" class="btn btn-emerald btn-lg px-5 rounded-pill shadow-sm">
+                        Explore Events <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </a>
+                    @if (User.Identity?.IsAuthenticated != true)
+                    {
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-light btn-lg px-5 rounded-pill shadow-sm">
+                            Host an Event
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Dashboard" asp-action="Index" class="btn btn-outline-light btn-lg px-5 rounded-pill shadow-sm">
+                            Go to Dashboard
+                        </a>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <!-- Working animated YouTube video in the hero section -->
+                <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow-lg border border-secondary border-opacity-50">
+                    <iframe src="https://www.youtube.com/embed/iPoBGvaYnFo?autoplay=1&mute=1&loop=1&playlist=iPoBGvaYnFo&controls=0&showinfo=0&rel=0&modestbranding=1" title="Party Event Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <div class="card bg-dark border-secondary h-100 p-4 hover-lift">
+                <div class="card-body">
+                    <div class="feature-icon bg-emerald-subtle text-emerald rounded-circle d-inline-flex p-4 mb-4">
+                        <i class="fa-solid fa-calendar-alt fa-2x"></i>
+                    </div>
+                    <h3 class="h4 text-light">Create Events</h3>
+                    <p class="text-secondary mb-0">Host your own events with detailed descriptions, dates, and locations.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-dark border-secondary h-100 p-4 hover-lift">
+                <div class="card-body">
+                    <div class="feature-icon bg-emerald-subtle text-emerald rounded-circle d-inline-flex p-4 mb-4">
+                        <i class="fa-solid fa-users fa-2x"></i>
+                    </div>
+                    <h3 class="h4 text-light">Manage Attendees</h3>
+                    <p class="text-secondary mb-0">Keep track of who is coming to your events from your personalized dashboard.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-dark border-secondary h-100 p-4 hover-lift">
+                <div class="card-body">
+                    <div class="feature-icon bg-emerald-subtle text-emerald rounded-circle d-inline-flex p-4 mb-4">
+                        <i class="fa-solid fa-magnifying-glass fa-2x"></i>
+                    </div>
+                    <h3 class="h4 text-light">Discover Experiences</h3>
+                    <p class="text-secondary mb-0">Find and join events that match your interests in the tech community.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
